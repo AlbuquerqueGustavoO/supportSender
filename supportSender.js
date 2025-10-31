@@ -695,7 +695,16 @@ function countTotalTroops(){
 
     let totalPop = 0; 
     console.log(objTroopsTotal);
-    window.TROPAS_DISPONIVEIS = objTroopsTotal;
+    // 💡 NOVO: Use o DOM para transferir o objeto de tropas
+    let troopsDataElement = document.getElementById('massSupportTroopsData');
+    if (!troopsDataElement) {
+        troopsDataElement = document.createElement('div');
+        troopsDataElement.id = 'massSupportTroopsData';
+        troopsDataElement.style.display = 'none'; // Elemento invisível
+        document.body.appendChild(troopsDataElement); 
+    }
+    // Salva o objeto como uma string JSON no atributo 'data-troops'
+    troopsDataElement.setAttribute('data-troops', JSON.stringify(objTroopsTotal));
 
     Object.keys(objTroopsTotal).forEach(key=>{
         if(key=="spear" || key=="sword" || key=="archer" || key=="spy" || key=="heavy")
